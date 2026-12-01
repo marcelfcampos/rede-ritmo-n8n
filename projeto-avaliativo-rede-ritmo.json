@@ -1,0 +1,624 @@
+{
+  "name": "Projeto Avaliativo",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "rede-ritmo",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "ccfd079d-ad5a-449b-a67a-3a97f6edb4a8",
+      "name": "Receber pedido pelo formulário",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "3db842bd-2236-4e9e-8bd5-2499a402ae89"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e6b82f0f-ad6a-4052-9418-4a7bcaafffe6",
+              "name": "nome",
+              "value": "={{ $json.body.nome }}",
+              "type": "string"
+            },
+            {
+              "id": "469cc1ab-7b70-4a08-a6f4-1ec9bbd08fc1",
+              "name": "email",
+              "value": "={{ $json.body.email }}",
+              "type": "string"
+            },
+            {
+              "id": "59bdd925-d9cb-492b-a3d9-077c5a248eef",
+              "name": "whatsapp",
+              "value": "={{ $json.body.whatsapp }}",
+              "type": "string"
+            },
+            {
+              "id": "c218262f-3448-4bc3-9bad-87098994963c",
+              "name": "unidade",
+              "value": "={{ $json.body.unidade }}",
+              "type": "string"
+            },
+            {
+              "id": "2d6e461c-6a9f-4931-a990-56547b5cdd62",
+              "name": "modalidade",
+              "value": "={{ $json.body.modalidade }}",
+              "type": "string"
+            },
+            {
+              "id": "8f1b4ce7-1315-4394-a390-39cf9ca2f0c5",
+              "name": "inicio",
+              "value": "={{ $json.body.inicio }}",
+              "type": "string"
+            },
+            {
+              "id": "f4aa6ce4-c3ac-46b0-be1d-ea22b5863557",
+              "name": "consentimento",
+              "value": "={{ $json.body.consentimento }}",
+              "type": "string"
+            },
+            {
+              "id": "f5082c55-0b3a-468f-95cb-b35b347cb6bd",
+              "name": "site",
+              "value": "={{ $json.body.site }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "4a32d188-196b-4444-8a25-3ee777576acb",
+      "name": "Extrair dados do formulário",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "98842b97-29b2-446e-8fe9-8d6dc911493c",
+              "name": "nome",
+              "value": "={{ $json.nome.trim().toLowerCase().toTitleCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "7e181680-2fb0-440e-8373-03d3b01765da",
+              "name": "email",
+              "value": "={{ $json.email.toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "fe384ec6-1bc9-4618-b0c9-3c34339180e3",
+              "name": "whatsapp",
+              "value": "={{ ($json.whatsapp ?? '').replace(/\\D/g, '') }}",
+              "type": "string"
+            },
+            {
+              "id": "c4da218a-2420-4388-9be7-f583d7e9a28b",
+              "name": "unidade",
+              "value": "={{ $json.unidade.toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "28cf5a1f-ff28-41cd-8f4e-8fa21e87742f",
+              "name": "modalidade",
+              "value": "={{ $json.modalidade.toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "3b7776a5-ae2e-4bc2-a86b-fca31c40cec3",
+              "name": "inicio",
+              "value": "={{ $json.inicio.toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "28dfb126-88e4-4cc5-9dad-cec874231feb",
+              "name": "consentimento",
+              "value": "={{ $json.consentimento.toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "253aedd6-57b9-4123-af3d-5b90ee7171d4",
+              "name": "site",
+              "value": "={{ $json.site.toLowerCase() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ad09fbe5-f925-4034-b8eb-7f1167e40b16",
+      "name": "Padronizar dados do pedido",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "2590b73b-b0d2-4f37-a64f-3cad72d4d057",
+              "leftValue": "={{\n  !!$json.nome &&\n  /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.email) &&\n  /^\\d{10,11}$/.test($json.whatsapp) &&\n  ['centro', 'estreito', 'sao-jose'].includes($json.unidade) &&\n  ['musculação', 'funcional', 'pilates', 'dança'].includes($json.modalidade) &&\n  ['esta-semana', 'este-mês', 'pesquisando'].includes($json.inicio) &&\n  $json.consentimento === 'sim' &&\n  String($json.site ?? '').trim() === ''\n}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1b20d03e-10d3-4518-a7a0-83ef1f5d86ff",
+      "name": "Validar dados e campo isca - If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        704,
+        0
+      ],
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1-7y4H0AZPGukzfduvgYJTFKOdpYYqEj86H5M5t6VX4g",
+          "mode": "list",
+          "cachedResultName": "Rede Ritmo — Pedidos de Aula Experimental",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-7y4H0AZPGukzfduvgYJTFKOdpYYqEj86H5M5t6VX4g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Folha1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-7y4H0AZPGukzfduvgYJTFKOdpYYqEj86H5M5t6VX4g/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "whatsapp",
+              "lookupValue": "={{ $('Padronizar dados do pedido').first().json.whatsapp }}"
+            },
+            {
+              "lookupColumn": "email",
+              "lookupValue": "={{ $('Padronizar dados do pedido').first().json.email }}"
+            }
+          ]
+        },
+        "combineFilters": "OR",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1248,
+        96
+      ],
+      "id": "20171545-3ea1-4f04-816c-6f5cc74dbcd2",
+      "name": "Consultar pedidos existentes",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "23ouYBiagiXsXe8J",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "f500636b-efde-4cb6-a2b5-9c0956b15959",
+              "leftValue": "={{ $json.whatsapp }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1488,
+        96
+      ],
+      "id": "8ed1b025-0413-4717-a67c-ef8f137435aa",
+      "name": "Verificar pedido duplicado - If",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1-7y4H0AZPGukzfduvgYJTFKOdpYYqEj86H5M5t6VX4g",
+          "mode": "list",
+          "cachedResultName": "Rede Ritmo — Pedidos de Aula Experimental",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-7y4H0AZPGukzfduvgYJTFKOdpYYqEj86H5M5t6VX4g/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Folha1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-7y4H0AZPGukzfduvgYJTFKOdpYYqEj86H5M5t6VX4g/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "data_recebimento": "={{ $now.toISO() }}",
+            "nome": "={{ $('Padronizar dados do pedido').first().json.nome }}",
+            "email": "={{ $('Padronizar dados do pedido').first().json.email }}",
+            "whatsapp": "={{ $('Padronizar dados do pedido').first().json.whatsapp }}",
+            "unidade": "={{ $('Padronizar dados do pedido').first().json.unidade }}",
+            "modalidade": "={{ $('Padronizar dados do pedido').first().json.modalidade }}",
+            "inicio": "={{ $('Padronizar dados do pedido').first().json.inicio }}",
+            "consentimento": "={{ $('Padronizar dados do pedido').first().json.consentimento }}",
+            "classificacao": "={{ \n  $('Padronizar dados do pedido').first().json.inicio === 'esta-semana' ? 'Quente' :\n  $('Padronizar dados do pedido').first().json.inicio === 'este-mês' ? 'Morno' :\n  $('Padronizar dados do pedido').first().json.inicio === 'pesquisando' ? 'Frio' :\n  'A classificar'\n}}",
+            "status": "={{ 'Novo' }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "data_recebimento",
+              "displayName": "data_recebimento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nome",
+              "displayName": "nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "whatsapp",
+              "displayName": "whatsapp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "unidade",
+              "displayName": "unidade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "modalidade",
+              "displayName": "modalidade",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "inicio",
+              "displayName": "inicio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "consentimento",
+              "displayName": "consentimento",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "classificacao",
+              "displayName": "classificacao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1728,
+        336
+      ],
+      "id": "201e370f-e627-4fd4-bc18-bfa4d353224f",
+      "name": "Registrar pedido no Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "23ouYBiagiXsXe8J",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({\n  status: \"sucesso\",\n  mensagem: \"Pedido recebido e cadastrado com sucesso!\"\n}) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "c940bb3d-878c-4a98-8f0d-14efa7d2d69a",
+      "name": "Responder cadastro confirmado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2016,
+        336
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: \"erro\", mensagem: \"Dados inválidos ou incompletos\" }) }}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "id": "80b5cbac-91c0-43b2-a5d7-8f9cf66ccc96",
+      "name": "Responder dados inválidos",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        912,
+        144
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ status: \"duplicado\", mensagem: \"Este pedido já foi cadastrado.\" }) }}",
+        "options": {
+          "responseCode": 409
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1776,
+        80
+      ],
+      "id": "11037a45-8f03-4416-9736-81f44a965dd1",
+      "name": "Responder pedido duplicado"
+    },
+    {
+      "parameters": {
+        "content": "**PROJETO AVALIATIVO — REDE RITMO**\n\nAutomação de recebimento e classificação de pedidos de aula experimental.\n\nO formulário envia os dados para um webhook do n8n. O fluxo padroniza e valida as informações, identifica pedidos duplicados, classifica os interessados como Quente, Morno ou Frio e registra os pedidos válidos no Google Sheets.\n\n[Tabela Google Sheets](https://docs.google.com/spreadsheets/d/1-7y4H0AZPGukzfduvgYJTFKOdpYYqEj86H5M5t6VX4g/edit?usp=sharing)",
+        "width": 800,
+        "color": "#CBDA58"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        16,
+        -816
+      ],
+      "typeVersion": 1,
+      "id": "8f163197-2367-4e5d-95fa-0deffcac1908",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "**REGRAS DE NEGÓCIO E VALIDAÇÕES**\n\n- **Quente:** interessado que deseja começar esta semana.\n- **Morno:** interessado que deseja começar este mês.\n- **Frio:** interessado que está pesquisando.\n\n**Validações:**\n- Nome obrigatório.\n- E-mail em formato válido.\n\nRespostas do webhook:\n- 200: pedido cadastrado.\n- 400: dados inválidos.\n- 409: pedido duplicado.",
+        "height": 304,
+        "width": 800,
+        "color": "#CBDA58"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        16,
+        -624
+      ],
+      "typeVersion": 1,
+      "id": "f52296db-80b9-4729-aa45-74fb78333a5a",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "**PROJETO AVALIATIVO — REDE RITMO**\n\n**Documentação técnica — Webhook de Produção**\n\n- Projeto: Automação de pedidos de aula experimental — Rede Ritmo\n- Plataforma de automação: n8n Cloud\n- Nome do workflow: Projeto Avaliativo\n- Nó de entrada: Receber pedido pelo formulário\n- Método HTTP: POST\n- Ambiente: Produção\n- URL do Webhook: https://marcelcampos.app.n8n.cloud/webhook/rede-ritmo\n- Landing page — Lovable: https://preview--snapshot-submit-studio.lovable.app/?__lovable_receipt=mat_5w6vmbcntd9bnswjvhapwn7g97#diagnostico\n\n\nFinalidade:\nReceber os dados enviados pelo formulário de agendamento da landing page Rede Ritmo e iniciar o processamento automatizado no n8n.\n\n**Fluxo de processamento:**\n\n1. Recebimento dos dados pelo Webhook.\n2. Extração e padronização das informações.\n3. Validação dos campos obrigatórios.\n4. Verificação de pedidos duplicados.\n5. Classificação automática do interessado: Quente, Morno ou Frio.\n6. Registro dos dados no Google Sheets: https://docs.google.com/spreadsheets/d/1-7y4H0AZPGukzfduvgYJTFKOdpYYqEj86H5M5t6VX4g/edit?usp=sharing\n7. Retorno de resposta HTTP ao formulário.\n\n**Respostas previstas:**\n\n- HTTP 200 — Pedido recebido e cadastrado com sucesso.\n- HTTP 400 — Dados inválidos ou incompletos.\n- HTTP 409 — Pedido já cadastrado.\n\n**Validação em produção:** Teste realizado com sucesso em 30/11/2026, com confirmação de recebimento na landing page e registro na planilha Google Sheets.\n\n**Observação de segurança:** A URL deve ser tratada como endereço técnico de integração e não divulgada desnecessariamente em materiais públicos.",
+        "height": 640,
+        "width": 1104,
+        "color": "#CBDA58"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        864,
+        -816
+      ],
+      "typeVersion": 1,
+      "id": "f088a0dd-fc43-4461-b35b-303966ca66fb",
+      "name": "Sticky Note2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Receber pedido pelo formulário": {
+      "main": [
+        [
+          {
+            "node": "Extrair dados do formulário",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrair dados do formulário": {
+      "main": [
+        [
+          {
+            "node": "Padronizar dados do pedido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Padronizar dados do pedido": {
+      "main": [
+        [
+          {
+            "node": "Validar dados e campo isca - If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar dados e campo isca - If": {
+      "main": [
+        [
+          {
+            "node": "Consultar pedidos existentes",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder dados inválidos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar pedidos existentes": {
+      "main": [
+        [
+          {
+            "node": "Verificar pedido duplicado - If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verificar pedido duplicado - If": {
+      "main": [
+        [
+          {
+            "node": "Responder pedido duplicado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Registrar pedido no Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar pedido no Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Responder cadastro confirmado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Responder pedido duplicado": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "97bac79e-26ab-4d97-beb0-75d94f0c7c3a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "43f6a2d4f471f8319fc015341046e27ddc028172fc063d81cfcacaaaae9425b1"
+  },
+  "nodeGroups": [],
+  "id": "IdvXeZjkbV2w1QKF",
+  "tags": []
+}
