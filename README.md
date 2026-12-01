@@ -122,9 +122,10 @@ O arquivo JSON contém a exportação do workflow n8n, permitindo sua consulta e
 > **Observação:** o ambiente de destino exige configuração própria das credenciais, permissões e URLs de integração. O arquivo disponibilizado não deve ser considerado uma instalação pronta para execução sem esses ajustes.
 
 ## 10. Documentação técnica
-- URL do Webhook: https://marcelcampos.app.n8n.cloud/webhook/rede-ritmo
-- Landing page — Lovable: https://preview--snapshot-submit-studio.lovable.app/?__lovable_receipt=mat_5w6vmbcntd9bnswjvhapwn7g97#diagnostico
-- Registro dos dados no Google Sheets: https://docs.google.com/spreadsheets/d/1-7y4H0AZPGukzfduvgYJTFKOdpYYqEj86H5M5t6VX4g/edit?usp=sharing
+
+🔗 [URL do Webhook)](https://marcelcampos.app.n8n.cloud/webhook/rede-ritmo)
+🔗 [Landing page](https://preview--snapshot-submit-studio.lovable.app/?__lovable_receipt=mat_5w6vmbcntd9bnswjvhapwn7g97#diagnostico)
+🔗 [Registro dos dados no Google Sheets](https://docs.google.com/spreadsheets/d/1-7y4H0AZPGukzfduvgYJTFKOdpYYqEj86H5M5t6VX4g/edit?usp=sharing)
 
 ## 11. Resultados e aprendizados
 
