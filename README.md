@@ -127,6 +127,8 @@ O arquivo JSON contém a exportação do workflow n8n, permitindo sua consulta e
 - 🔗 [Landing page](https://preview--snapshot-submit-studio.lovable.app/?__lovable_receipt=mat_5w6vmbcntd9bnswjvhapwn7g97#diagnostico)
 - 🔗 [Registro dos dados no Google Sheets](https://docs.google.com/spreadsheets/d/1-7y4H0AZPGukzfduvgYJTFKOdpYYqEj86H5M5t6VX4g/edit?usp=sharing)
 
+
+
 ## 11. Resultados e aprendizados
 
 O projeto demonstra a aplicação prática de conceitos de:
